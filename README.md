@@ -21,6 +21,24 @@ The app lets a user:
 - view a 30-day historical trend
 - compare the most polluted cities by average AQI
 
+## Models We Used
+
+The notebooks in this project show that I tried multiple models before settling on the forecasting setup used in the app.
+
+### Regression Models
+
+- `LinearRegression` as a simple baseline model.
+- `RandomForestRegressor` for a stronger nonlinear regression approach.
+- `GradientBoostingRegressor` for comparison with boosting-based learning.
+
+### Forecasting Model Used In The App
+
+The current Streamlit app uses the saved time-series regression model in `models/aqi_regressionTimeSeries_model.pkl`. That model works with the engineered time features and lag-based inputs created for the newer dataset.
+
+### Classification Work
+
+The project also includes AQI classification work, stored in `models/aqi_classification_model.pkl`, for predicting AQI categories from the prepared data.
+
 ## Data History
 
 The project was built in two stages:
@@ -113,7 +131,7 @@ zNewProject/
 
 The `models` folder includes the saved artifacts used by the app:
 
-- `aqi_regressionTimeSeries_model.pkl` for future AQI forecasting
+- `aqi_regressionTimeSeries_model.pkl` for the current forecasting workflow
 - `aqi_regression_model.pkl` for regression experiments
 - `aqi_classification_model.pkl` for AQI class prediction work
 - `area_encoder.pkl`, `state_encoder.pkl`, and `pollutant_encoder.pkl` for categorical encoding
