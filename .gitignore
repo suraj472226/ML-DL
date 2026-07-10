@@ -45,4 +45,4 @@ models/aqi_regressionTimeSeries_model.pkl
 models/aqi_regression_model.pkl
 
 # Optional: ignore all serialized model files
-# models/*.pkl
+models/*.pkl
